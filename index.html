@@ -3,166 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            const saved = localStorage.getItem("color-scheme");
+            if (saved === "light" || saved === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = saved;
+                document.documentElement.dataset.theme = saved;
+            }
+        } catch (e) {}
+
+        // Activate intro screen immediately before paint (unless user prefers reduced motion)
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("js-intro-active");
+        }
+    </script>
+    <title>Soham Patel | Frontend Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="main-container">
-        <!--Sidebar-->
-
-        <div class="sidebar">
-            <!-- profile -->
-            <div class="profile">
+<body id="top">
+    <!-- Intro Splash Screen (auto-completes in ~2s and opens portfolio) -->
+    <div class="intro-screen" id="intro-screen" aria-label="Welcome intro">
+        <div class="intro-content">
+            <div class="intro-avatar">
                 <img src="./profile photo.png" alt="Soham Patel">
-                <h2>Soham Patel</h2>
-                <p>Frontend Developer</p>
-             </div>
-            <!-- content -->
-            <div class="contact">
-                <div class="mail">
-                    <h3 class="lable">e-mail</h3>
-                    <a class="value" href="mailto:avinashpatel17127@gmail.com">avinashpatel17127@gmail.com</a>
-                    
-                </div>
-                <div class="phone">
-                    <h3 class="lable">Phone</h3>
-                    <a class="value" href="tel:9023283370">9023283370</a>
-                    
-                </div>
-                <div class="location">
-                    <h3 class="lable" >Location</h3>
-                    <p class="value">Gandhinagar,Gujarat</p>
-                </div>
             </div>
-
-            <!-- social media -->
-             <div class="social">
-                <a href="https://github.com/sohampatel17127"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/soham-patel-8155a12b2/"><i class="fa-brands fa-linkedin"></i></a>
-            
-             </div>
-             
+            <p class="intro-name">Soham Patel</p>
+            <p class="intro-type-line" aria-live="polite">
+                <span id="intro-typed"></span><span class="typing-cursor" aria-hidden="true"></span>
+            </p>
         </div>
+    </div>
 
-        <!--Main-content-->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-        <div class="main-content">
-            <!-- navbarr -->
-            <div id="navbar">
-                <nav>
-                    <a href="#about" class="active">About</a>
-                    <a href="#skills">Skills</a>       <!--because we dont need other redirecting web for redirect -->
-                    <a href="#education">Education</a>
-                    <a href="#projects">Projects</a>
+    <div class="page-layout">
+        <!-- Sticky Top Navigation (stays pinned on mobile & desktop scroll) -->
+        <header class="site-header" id="navbar">
+            <a href="#top" class="brand" aria-label="Soham Patel Home">Soham Patel</a>
+
+            <div class="header-actions">
+                <nav aria-label="Primary">
+                    <a href="#about" class="nav-link active" aria-current="page">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#education" class="nav-link">Education</a>
+                    <a href="#projects" class="nav-link">Projects</a>
                 </nav>
+
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+                    <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4L7 17M17 7l1.4-1.4"></path>
+                    </svg>
+                    <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z"></path>
+                    </svg>
+                </button>
             </div>
-            <!-- about us  -->
-            <div id="about">
-                <h2>About Me</h2>
-                <div class="line"></div>
-                <p>Hi, I'm Soham — a second-year B.Tech student in Information and Communication Technology (ICT) at Pandit Deendayal Energy University. I'm currently focused on frontend development, learning to build clean, responsive web interfaces while strengthening my Data Structures & Algorithms fundamentals. I'm also exploring how AI is shaping modern web experiences, and I enjoy picking up new tools, shipping small projects, and improving my code with every build.</p>
+        </header>
+
+        <!-- Left Sidebar: Profile, Contact & Social Links -->
+        <aside class="sidebar" aria-label="Profile and Contact">
+            <div class="profile">
+                <div class="avatar-ring">
+                    <img src="./profile photo.png" alt="Soham Patel">
+                </div>
+                <h1>Soham Patel</h1>
+                <p class="role-badge">Frontend Developer</p>
             </div>
-            <!-- skills   -->
-            <div id="skills">
-                <h2>Skills</h2>
-                <div class="line"></div>
-                <div class="flexcontainer">
-                    <div class="webdev" id="item">
-                        <h3>Web Development</h3>
+
+            <div class="contact">
+                <div class="contact-item">
+                    <span class="contact-icon" aria-hidden="true">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <a class="value" href="mailto:avinashpatel17127@gmail.com" aria-label="Email: avinashpatel17127@gmail.com">avinashpatel17127@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon" aria-hidden="true">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <a class="value" href="tel:9023283370" aria-label="Phone: 9023283370">9023283370</a>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon" aria-hidden="true">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <p class="value" aria-label="Location: Gandhinagar, Gujarat">Gandhinagar, Gujarat</p>
+                </div>
+            </div>
+
+            <div class="social">
+                <a href="https://github.com/sohampatel17127" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/soham-patel-8155a12b2/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content">
+            <!-- About Me -->
+            <section id="about" class="section reveal">
+                <div class="section-heading">
+                    <h2>About Me</h2>
+                    <div class="line"></div>
+                </div>
+                <p class="about-text">
+                    Hi, I'm Soham — a second-year B.Tech student in Information and Communication Technology (ICT) at Pandit Deendayal Energy University. I'm currently focused on frontend development, learning to build clean, responsive web interfaces while strengthening my Data Structures &amp; Algorithms fundamentals. I'm also exploring how AI is shaping modern web experiences, and I enjoy picking up new tools, shipping small projects, and improving my code with every build.
+                </p>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="section reveal">
+                <div class="section-heading">
+                    <h2>Skills</h2>
+                    <div class="line"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <i class="fa-solid fa-code" aria-hidden="true"></i>
+                            <h3>Web Development</h3>
+                        </div>
                         <div class="inline"></div>
-                        <ul>
+                        <ul class="pill-list">
                             <li>HTML5</li>
                             <li>CSS</li>
                             <li>Tailwind CSS</li>
                             <li>JavaScript</li>
                             <li>React.js</li>
                         </ul>
-                    </div>
-                    <div class="lang" id="item">
-                        <h3>Languages</h3>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-card-head">
+                            <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+                            <h3>Languages</h3>
+                        </div>
                         <div class="inline"></div>
-                        <ul>
+                        <ul class="pill-list">
                             <li>C</li>
                             <li>C++</li>
                             <li>Python</li>
                             <li>Java</li>
                         </ul>
-                    </div>
-                    <div class="problem" id="item">
-                        <h3>Tools & Learning</h3>
+                    </article>
+
+                    <article class="skill-card skill-card-wide">
+                        <div class="skill-card-head">
+                            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                            <h3>Tools &amp; Learning</h3>
+                        </div>
                         <div class="inline"></div>
-                        <ul>
-                            <li>Git & GitHub — Version control & code hosting</li>
+                        <ul class="detail-list">
+                            <li>Git &amp; GitHub — Version control &amp; code hosting</li>
                             <li>VS Code — Primary code editor</li>
-                            <li>Vercel / Netlify — Deployment & hosting</li>
+                            <li>Vercel / Netlify — Deployment &amp; hosting</li>
                             <li>DSA — Currently learning fundamentals</li>
-                           
-                         
                         </ul>
-                        
-                    </div>
-                
+                    </article>
                 </div>
-             
-                
+            </section>
 
-            </div>
-            <!-- education -->
-            <div id="education">
-                <h2>Education</h2>
-                <div class="line"></div>
-
-                <h3>B.Tech in Information And Communication Technology</h3>
-                <p class="collage" style="color: #c0c0c0;"><i>Pandit Deendayal Energy University</i></p>
-                <div class="timeline">
-                    <span class="year">2025</span>
-                    <span class="tline">
-                        <div class="dot"></div>
-                    </span>
-                    <span class="year">2029</span>
+            <!-- Education -->
+            <section id="education" class="section reveal">
+                <div class="section-heading">
+                    <h2>Education</h2>
+                    <div class="line"></div>
                 </div>
-                <p class="status" ><b>Current Status :</b><i style="color: #c0c0c0;"> 2nd Year Student </i> </p>
-                <p class="focus"><b>Focusing On :</b> <i style="color: #c0c0c0;"> Web Development & DSA </i> </p>
-            </div>
-            <!-- projects -->
-            
-            <div id="projects">
-            <h2>Projects</h2>
-            <div class="line"></div>
-                <div class="card">
-                    <div class="proj">
-                        <a href="https://zerodha-frontend-clone.vercel.app/"><img src="./Zerodha Portfolio Showcase Hero.png" alt="Zerodha Clone"></a>
-                        <h3>Zerodha Clone</h3>
-                        <p>A modern web-based trading platform clone replicating Zerodha's clean UI, live charts, and instant order placement flow.</p>
-                        <span>HTML</span><span>CSS</span><span>JS</span>
+
+                <div class="edu-card">
+                    <h3>B.Tech in Information And Communication Technology</h3>
+                    <p class="college">Pandit Deendayal Energy University</p>
+
+                    <div class="timeline" aria-label="Degree timeline 2025 to 2029">
+                        <span class="year">2025</span>
+                        <div class="tline">
+                            <div class="tline-fill"></div>
+                            <div class="dot" aria-hidden="true"></div>
+                        </div>
+                        <span class="year">2029</span>
                     </div>
-                    <div class="proj">
-                        <a href="https://soul-spotify-replica.vercel.app/"><img src="./Soul Music App Hero UI.png" alt="Soul-Spotify Replica"></a>
-                        <h3>Soul-Spotify Replica</h3>
-                        <p>Responsive music streaming interface with curated cards, sidebar navigation, and play/pause controls.</p>
-                        <span>HTML</span><span>CSS</span><span>JS</span>
-                    </div>
-                    <div class="proj">
-                        <a href="https://e-samanvit.vercel.app/"><img src="./e-Samanvit Integrated Citizen Services Portal.png" alt="e-Samanvit"></a>
-                        <h3>e-Samanvit</h3>
-                        <p>Foundational web prototype for a consent-based layer uniting Maharashtra government portals into one auto-fill and tracking flow.</p>
-                        <span>HTML</span><span>CSS</span><span>JS</span>
-                    </div>
-                    <div class="proj">
-                        <a href="https://aero-cast-weather-forcast.vercel.app/"><img src="./AeroCast Weather Dashboard.png" alt="Aero-Cast"></a>
-                        <h3>Aero-Cast</h3>
-                        <p>Weather intelligence dashboard with real-time city time, hourly timelines, US EPA air quality metrics, and unit switching.</p>
-                        <span>HTML</span><span>CSS</span><span>JS</span>
+
+                    <div class="edu-meta">
+                        <p class="status"><strong>Current Status:</strong> <span>2nd Year Student</span></p>
+                        <p class="focus"><strong>Focusing On:</strong> <span>Web Development &amp; DSA</span></p>
                     </div>
                 </div>
-                                                 
-            </div>
-        </div>
+            </section>
 
+            <!-- Projects -->
+            <section id="projects" class="section reveal">
+                <div class="section-heading">
+                    <h2>Projects</h2>
+                    <div class="line"></div>
+                </div>
 
+                <div class="projects-grid">
+                    <article class="proj">
+                        <a class="proj-thumb" href="https://zerodha-frontend-clone.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Zerodha Clone live demo">
+                            <img src="./Zerodha Portfolio Showcase Hero.png" alt="Zerodha Clone preview">
+                            <span class="proj-overlay">Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                        </a>
+                        <div class="proj-body">
+                            <h3>
+                                <a href="https://zerodha-frontend-clone.vercel.app/" target="_blank" rel="noopener noreferrer">Zerodha Clone</a>
+                            </h3>
+                            <p>A modern web-based trading platform clone replicating Zerodha's clean UI, live charts, and instant order placement flow.</p>
+                            <div class="tech-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JS</span>
+                            </div>
+                        </div>
+                    </article>
 
+                    <article class="proj">
+                        <a class="proj-thumb" href="https://soul-spotify-replica.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Soul-Spotify Replica live demo">
+                            <img src="./Soul Music App Hero UI.png" alt="Soul-Spotify Replica preview">
+                            <span class="proj-overlay">Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                        </a>
+                        <div class="proj-body">
+                            <h3>
+                                <a href="https://soul-spotify-replica.vercel.app/" target="_blank" rel="noopener noreferrer">Soul-Spotify Replica</a>
+                            </h3>
+                            <p>Responsive music streaming interface with curated cards, sidebar navigation, and play/pause controls.</p>
+                            <div class="tech-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JS</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj">
+                        <a class="proj-thumb" href="https://e-samanvit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open e-Samanvit live demo">
+                            <img src="./e-Samanvit Integrated Citizen Services Portal.png" alt="e-Samanvit preview">
+                            <span class="proj-overlay">Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                        </a>
+                        <div class="proj-body">
+                            <h3>
+                                <a href="https://e-samanvit.vercel.app/" target="_blank" rel="noopener noreferrer">e-Samanvit</a>
+                            </h3>
+                            <p>Foundational web prototype for a consent-based layer uniting Maharashtra government portals into one auto-fill and tracking flow.</p>
+                            <div class="tech-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JS</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj">
+                        <a class="proj-thumb" href="https://aero-cast-weather-forcast.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Aero-Cast live demo">
+                            <img src="./AeroCast Weather Dashboard.png" alt="Aero-Cast preview">
+                            <span class="proj-overlay">Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                        </a>
+                        <div class="proj-body">
+                            <h3>
+                                <a href="https://aero-cast-weather-forcast.vercel.app/" target="_blank" rel="noopener noreferrer">Aero-Cast</a>
+                            </h3>
+                            <p>Weather intelligence dashboard with real-time city time, hourly timelines, US EPA air quality metrics, and unit switching.</p>
+                            <div class="tech-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JS</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
     </div>
-    
+
+    <script src="script.js"></script>
 </body>
 </html>
