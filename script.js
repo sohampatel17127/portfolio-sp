@@ -1,4 +1,4 @@
-// Simple, clean JavaScript for 2-second typewriter intro, theme toggle, sticky navbar, and scroll effects
+// Simple, clean JavaScript for intro typewriter, theme toggle, background bubbles, and scroll effects
 
 document.documentElement.classList.add("js-ready");
 
@@ -77,7 +77,48 @@ async function runIntroTypewriter() {
 runIntroTypewriter();
 
 // =====================================================
-// 2. LIGHT / DARK THEME TOGGLE
+// 2. SUBTLE RISING BACKGROUND BUBBLES (Behind content only)
+// =====================================================
+const bubbleContainer = document.getElementById("bg-bubbles");
+
+function initBackgroundBubbles() {
+    if (!bubbleContainer) return;
+
+    const bubbleCount = 26;
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < bubbleCount; i++) {
+        const bubble = document.createElement("span");
+        bubble.className = i % 2 === 0 ? "bg-bubble" : "bg-bubble alt";
+
+        // Very small delicate sizes (4px to 9px)
+        const size = 4 + ((i * 3) % 6);
+        // Spread horizontally across the screen (4% to 95%)
+        const left = 4 + ((i * 19) % 92);
+        // Slightly livelier gentle floating speed (10s to 18s)
+        const duration = 10 + ((i * 2.5) % 9);
+        // Negative delay so bubbles are already gently floating on load
+        const delay = -((i * 1.9) % duration);
+        // Slight horizontal drift (-18px to +18px)
+        const drift = (i % 2 === 0 ? 1 : -1) * (8 + (i % 11));
+
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${left}%`;
+        bubble.style.setProperty("--dur", `${duration}s`);
+        bubble.style.setProperty("--delay", `${delay}s`);
+        bubble.style.setProperty("--drift", `${drift}px`);
+
+        fragment.appendChild(bubble);
+    }
+
+    bubbleContainer.appendChild(fragment);
+}
+
+initBackgroundBubbles();
+
+// =====================================================
+// 3. LIGHT / DARK THEME (Light Mode Default for All Devices)
 // =====================================================
 const navbar = document.getElementById("navbar");
 const navLinks = document.querySelectorAll(".nav-link");
@@ -85,34 +126,37 @@ const sections = document.querySelectorAll("main section[id]");
 const revealItems = document.querySelectorAll(".reveal");
 const themeToggle = document.getElementById("theme-toggle");
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
-function getRenderedTheme() {
-    const metaValue = colorSchemeMeta ? colorSchemeMeta.content : "light dark";
-    if (metaValue === "light" || metaValue === "dark") {
-        return metaValue;
-    }
-    return darkMedia.matches ? "dark" : "light";
+function getDefaultTheme() {
+    return "light";
 }
 
-function applyTheme(storedValue) {
-    const value = storedValue === "light" || storedValue === "dark" ? storedValue : "light dark";
+function getSavedTheme() {
+    try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+            return saved;
+        }
+    } catch (e) {}
+    return null;
+}
+
+function getRenderedTheme() {
+    return getSavedTheme() || getDefaultTheme();
+}
+
+function applyTheme(theme) {
+    const active = theme === "light" || theme === "dark" ? theme : getDefaultTheme();
 
     if (colorSchemeMeta) {
-        colorSchemeMeta.content = value;
+        colorSchemeMeta.content = active;
     }
-
-    if (value === "light" || value === "dark") {
-        document.documentElement.dataset.theme = value;
-    } else {
-        delete document.documentElement.dataset.theme;
-    }
+    document.documentElement.dataset.theme = active;
 
     if (themeToggle) {
-        const current = getRenderedTheme();
         themeToggle.setAttribute(
             "aria-label",
-            current === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            active === "dark" ? "Switch to light mode" : "Switch to dark mode"
         );
     }
 }
@@ -121,36 +165,31 @@ if (themeToggle) {
     themeToggle.addEventListener("click", () => {
         const current = getRenderedTheme();
         const next = current === "dark" ? "light" : "dark";
-        const system = darkMedia.matches ? "dark" : "light";
+        const defaultTheme = getDefaultTheme();
 
         try {
-            if (next === system) {
+            if (next === defaultTheme) {
                 localStorage.removeItem("color-scheme");
-                applyTheme(null);
             } else {
                 localStorage.setItem("color-scheme", next);
-                applyTheme(next);
             }
-        } catch (e) {
-            applyTheme(next);
-        }
+        } catch (e) {}
+
+        applyTheme(next);
     });
 }
 
+// Keep theme in sync across tabs
 window.addEventListener("storage", (event) => {
     if (event.key === "color-scheme") {
-        applyTheme(event.newValue);
+        applyTheme(getRenderedTheme());
     }
 });
 
-darkMedia.addEventListener("change", () => {
-    applyTheme(colorSchemeMeta ? colorSchemeMeta.content : "light dark");
-});
-
-applyTheme(colorSchemeMeta ? colorSchemeMeta.content : "light dark");
+applyTheme(getRenderedTheme());
 
 // =====================================================
-// 3. STICKY NAVBAR & ACTIVE SECTION HIGHLIGHT
+// 4. STICKY NAVBAR & ACTIVE SECTION HIGHLIGHT
 // =====================================================
 function updateNavbarState() {
     if (!navbar) return;
@@ -213,7 +252,7 @@ navLinks.forEach((link) => {
 });
 
 // =====================================================
-// 4. SCROLL REVEAL FOR SECTIONS
+// 5. SCROLL REVEAL FOR SECTIONS
 // =====================================================
 if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(

@@ -7,10 +7,10 @@
     <script>
         try {
             const saved = localStorage.getItem("color-scheme");
-            if (saved === "light" || saved === "dark") {
-                document.querySelector('meta[name="color-scheme"]').content = saved;
-                document.documentElement.dataset.theme = saved;
-            }
+            const activeTheme = (saved === "light" || saved === "dark") ? saved : "light";
+
+            document.querySelector('meta[name="color-scheme"]').content = activeTheme;
+            document.documentElement.dataset.theme = activeTheme;
         } catch (e) {}
 
         // Activate intro screen immediately before paint (unless user prefers reduced motion)
@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
+    <!-- Subtle rising bubbles strictly in the page background -->
+    <div class="bg-bubbles" id="bg-bubbles" aria-hidden="true"></div>
+
     <!-- Intro Splash Screen (auto-completes in ~2s and opens portfolio) -->
     <div class="intro-screen" id="intro-screen" aria-label="Welcome intro">
         <div class="intro-content">
